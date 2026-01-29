@@ -1,8 +1,8 @@
-##Lead Automation Assignment
+**Lead Automation Assignment**
 
-##Junior Business Process Automation Engineer#
+**Junior Business Process Automation Engineer**
 
-##Overview
+**Overview**
 
 This project automates the daily lead processing workflow for a sales team.
 The automation includes data cleanup, mock CRM integration, mock email automation, workflow orchestration using n8n, and summary reporting.
@@ -10,7 +10,7 @@ The automation includes data cleanup, mock CRM integration, mock email automatio
 The solution focuses on logical flow, scripting, error handling, and documentation, as required by the assignment.
 UI, real credentials, and production infrastructure are intentionally avoided.
 
-##Project Structure
+**Project Structure**
 lead-automation/
 │
 ├── data/
@@ -32,61 +32,61 @@ lead-automation/
 ├── requirements.txt
 └── README.md
 
-##Task 1: Data Cleanup (Python)
+**Task 1: Data Cleanup (Python)**
 
-Remove duplicate leads based on email
+- Remove duplicate leads based on email
 
-Trim extra spaces from all string fields
+- Trim extra spaces from all string fields
 
-Skip records with missing email
+- Skip records with missing email
 
-Generate a cleaned Excel file
+- Generate a cleaned Excel file
 
-Implementation
+* Implementation
 
-Used pandas to read leads.xlsx
+- Used pandas to read leads.xlsx
 
-Trimmed whitespace from text columns
+- Trimmed whitespace from text columns
 
-Dropped rows where Email is missing
+- Dropped rows where Email is missing
 
-Removed duplicate records using email as a unique key
+- Removed duplicate records using email as a unique key
 
-Saved output to data/cleaned_leads.xlsx
+- Saved output to data/cleaned_leads.xlsx
 
-Warning Encountered
-FutureWarning: DataFrame.applymap has been deprecated
+* Warning Encountered
+- FutureWarning: DataFrame.applymap has been deprecated
 
 
-Reason:
-applymap() is being deprecated in future pandas versions.
+* Reason:
+- applymap() is being deprecated in future pandas versions.
 
-Impact:
-No functional impact on current execution.
+* Impact:
+- No functional impact on current execution.
 
-Resolution:
-Documented as non-blocking. Can be refactored using column-wise .map() if needed.
+* Resolution:
+- Documented as non-blocking. Can be refactored using column-wise .map() if needed.
 
-##Task 2: CRM Integration (Mocked)
-Initial Attempt
+**Task 2: CRM Integration (Mocked)**
+- Initial Attempt
 
 Attempted to simulate CRM updates using HTTP requests
 
-Errors Encountered
+- Errors Encountered
 Error 1: Timestamp not JSON serializable
 CRM error: Object of type Timestamp is not JSON serializable
 
 
-Cause:
+- Cause:
 Pandas Timestamp objects cannot be directly serialized into JSON.
 
-Resolution:
+- Resolution:
 Converted date fields to string before processing.
 
-Error 2: HTTP 403 Forbidden
+- Error 2: HTTP 403 Forbidden
 CRM status code: 403
 
-Cause:
+- Cause:
 
 Dummy endpoint restrictions
 
@@ -103,12 +103,12 @@ logs/automation.log
 
 This simulates successful CRM ingestion without external dependencies or credentials.
 
-##Task 3: Email Automation (Mocked)
-Objective
+**Task 3: Email Automation (Mocked)**
+- Objective
 
 Send a welcome email to each successfully processed lead.
 
-Implementation
+- Implementation
 
 Email sending is simulated via logging
 
@@ -124,12 +124,12 @@ Prevents hardcoded secrets (explicit red flag)
 
 Fully compliant with assignment instructions
 
-##Task 4: Workflow Orchestration (n8n)
-Environment Used
+**Task 4: Workflow Orchestration (n8n)**
+- Environment Used
 
 n8n Cloud
 
-Challenges Encountered
+- Challenges Encountered
 Missing “Execute Command” Node
 
 Removed in newer n8n versions for security reasons
@@ -138,7 +138,7 @@ HTTP Request Node Error
 The service refused the connection - perhaps it is offline
 
 
-Root Cause:
+- Root Cause:
 
 n8n Cloud cannot access localhost
 
@@ -148,21 +148,21 @@ Sandbox and firewall restrictions
 
 This is expected behavior and not a configuration issue.
 
-Final n8n Workflow Design
+- Final n8n Workflow Design
 
 n8n is used as an orchestration and monitoring layer, not for direct execution of Python scripts.
 
 Nodes Used
-
+     |
 Manual Trigger
-
+    |
 Edit Fields (replacement for Set node)
-
+     |
 IF
-
+     |
 Edit Fields
-
-Purpose
+      
+- Purpose
 
 Trigger the automation process
 
@@ -174,7 +174,7 @@ A workflow execution screenshot is included in:
 
 n8n/workflow_screenshot.png
 
-Design Justification
+**Design Justification**
 
 Due to cloud execution and security restrictions, direct execution of local Python scripts from n8n was not feasible.
 
@@ -186,12 +186,12 @@ n8n would trigger it via HTTP or messaging systems
 
 This design reflects real-world automation architectures.
 
-##Task 5: Reporting
-Summary Report
+**Task 5: Reporting**
+- Summary Report
 
 A summary report is generated after processing all leads.
 
-File:
+- File:
 
 reports/summary_report.json
 
@@ -205,23 +205,15 @@ Successfully processed leads
 
 Failed or skipped records
 
-Logging
+- Logging
 
 All major automation events are logged in:
 
 logs/automation.log
 
 
-This includes:
-
-CRM mock updates
-
-Email mock events
-
-Errors and warnings
-
-##Errors Faced & Resolutions
-Issue	Cause	Resolution
+**Errors Faced & Resolutions**
+- Issue	Cause	Resolution
 Timestamp not JSON serializable	Pandas Timestamp object	Converted to string
 HTTP 403 from CRM	Restricted dummy endpoint	Replaced with local logging
 n8n cannot access localhost	Cloud sandbox restriction	Orchestration-only workflow
